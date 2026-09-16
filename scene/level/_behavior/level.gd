@@ -42,7 +42,8 @@ func _ready() -> void:
 	
 	region = _floor_layer.get_used_rect()
 	for layer: TileMapLayer in _prop_layers:
-		region = region.merge(layer.get_used_rect())
+		if layer.get_used_cells().size() > 0:
+			region = region.merge(layer.get_used_rect())
 	region.position *= Vector2(Global.TILE_SIZE)
 	region.position += _floor_layer.global_position
 	region.size *= Vector2(Global.TILE_SIZE)
