@@ -8,6 +8,9 @@ const SNAP_DISTANCE : float = 1.0
 const TIME_PER_MOVE := .03
 const HEALTH_BAR_PIXEL_WIDTH := 25
 
+@export
+var init_state: GDScript = load("res://entity/character/_behavior/character_combat_begin_state.gd")
+
 @export_category("Debug")
 @export
 var move_animation: String = "move_idle"
@@ -47,7 +50,6 @@ var active_skill: Skill
 var sub_pixel_position: Vector2
 var state_machine: StateMachine
 var facing: Vector2i = Vector2i.DOWN
-var init_state: GDScript = CharacterCombatBeginState
 var special: Skill
 
 @onready
@@ -69,7 +71,7 @@ func _ready() -> void:
 	sub_pixel_position = global_position
 	health_bar.hide()
 	basic_skill.name = ""
-	state_machine = StateMachine.new(self, CharacterCombatBeginState.new())
+	state_machine = StateMachine.new(self, init_state.new())
 	add_child(state_machine)
 
 

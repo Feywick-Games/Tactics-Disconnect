@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bhnw6fo12pdfr"]
+
+[ext_resource type="Script" uid="uid://d1bsqohnv318b" path="res://scene/overworld/_behavior/oveworld.gd" id="1_3chhu"]
+[ext_resource type="Texture2D" uid="uid://cinpbwynyxhr" path="res://scene/overworld/_sprite/overworld_map.png" id="2_an4oo"]
+[ext_resource type="Script" uid="uid://8xawka3fldcr" path="res://node/camera/tracking_camera.gd" id="3_oxv7x"]
+[ext_resource type="PackedScene" uid="uid://c3ow1ifjec62m" path="res://entity/character/ally/izzy/izzy.tscn" id="4_an4oo"]
+[ext_resource type="PackedScene" uid="uid://nti3u5lqo4sy" path="res://scene/level/alley/alley_1.tscn" id="5_61soi"]
+[ext_resource type="Script" uid="uid://bu13i8jbih2g1" path="res://scene/overworld/_behavior/character_overworld_state.gd" id="5_oxv7x"]
+[ext_resource type="Script" uid="uid://k0h6l5yk0isr" path="res://scene/overworld/_behavior/oveworld_path.gd" id="6_2n40p"]
+[ext_resource type="Script" uid="uid://dt35w4461orsb" path="res://scene/overworld/_behavior/overworld_entry.gd" id="7_crlqg"]
+[ext_resource type="PackedScene" uid="uid://bun0r2rjrur3q" path="res://scene/level/level1/level1-1.tscn" id="8_61soi"]
+
+[sub_resource type="Resource" id="Resource_2n40p"]
+script = ExtResource("7_crlqg")
+scene = ExtResource("8_61soi")
+metadata/_custom_type_script = "uid://dt35w4461orsb"
+
+[sub_resource type="Resource" id="Resource_ah17y"]
+script = ExtResource("7_crlqg")
+scene = ExtResource("5_61soi")
+metadata/_custom_type_script = "uid://dt35w4461orsb"
+
+[node name="Overworld" type="Node2D" unique_id=707307023]
+script = ExtResource("1_3chhu")
+
+[node name="OverworldPath" type="Line2D" parent="." unique_id=1169261696]
+points = PackedVector2Array(-455, 15, -215, 15, -215, 105, -125, 105)
+script = ExtResource("6_2n40p")
+overworld_entries = Dictionary[int, ExtResource("7_crlqg")]({
+1: SubResource("Resource_ah17y"),
+3: SubResource("Resource_2n40p")
+})
+
+[node name="MapSprite" type="Sprite2D" parent="." unique_id=1796562624]
+position = Vector2(-5, -15)
+texture = ExtResource("2_an4oo")
+
+[node name="Izzy" parent="." unique_id=907728875 instance=ExtResource("4_an4oo")]
+position = Vector2(-215, 15)
+init_state = ExtResource("5_oxv7x")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=370704434]
+
+[node name="TrackingCamera" type="Camera2D" parent="." unique_id=879050681 node_paths=PackedStringArray("leader")]
+script = ExtResource("3_oxv7x")
+leader = NodePath("../Izzy")
+metadata/_custom_type_script = "uid://8xawka3fldcr"
