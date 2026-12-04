@@ -5,7 +5,7 @@ extends Node2D
 var next_scene: PackedScene
 
 @onready
-var play_button: Button = $PlayButton
+var play_button: Button = $Control/PlayButton
 
 func _ready() -> void:
 	play_button.grab_focus()

@@ -2,41 +2,55 @@
 
 [ext_resource type="Script" uid="uid://dnd5pb7eyuwqd" path="res://scene/title_screen/_behavior/title_screen.gd" id="1_i2feo"]
 [ext_resource type="PackedScene" uid="uid://bun0r2rjrur3q" path="res://scene/level/level1/level1-1.tscn" id="2_3ryo6"]
+[ext_resource type="Texture2D" uid="uid://dlrvc7xngnb0t" path="res://scene/title_screen/_sprite/GangOnFence.png" id="3_7tpq5"]
 
 [node name="TitleSceen" type="Node2D" unique_id=1879450692]
 script = ExtResource("1_i2feo")
 next_scene = ExtResource("2_3ryo6")
 
-[node name="PlayButton" type="Button" parent="." unique_id=514887511]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2021880217]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1941087734]
+texture = ExtResource("3_7tpq5")
+
+[node name="Control" type="Control" parent="." unique_id=454209173]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=1991464402]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.5
-offset_top = 105.0
-offset_right = 20.5
-offset_bottom = 136.0
+offset_left = -145.0
+offset_top = 85.0
+offset_right = 123.0
+offset_bottom = 222.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Street Fight
+Tactics"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Control" unique_id=514887511]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = 296.5
+offset_right = 41.0
+offset_bottom = 371.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_font_sizes/font_size = 48
 text = "Play"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2021880217]
-
-[node name="Label" type="Label" parent="." unique_id=1991464402]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "Street Fight
-Tactics"
-horizontal_alignment = 1

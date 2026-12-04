@@ -15,7 +15,7 @@ enum SkillErrorCode
 	UNREACHABLE
 }
 
-const PLAYER_SPEED: float = 70
+const PLAYER_SPEED: float = 200
 const TILE_SIZE := Vector2i(90, 90)
 
 const BATTLE_MAP_ATLAS_COORDS := Vector2.ZERO

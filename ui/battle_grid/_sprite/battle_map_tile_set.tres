@@ -4,7 +4,7 @@
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rf23c"]
 texture = ExtResource("1_srj5c")
-texture_region_size = Vector2i(30, 30)
+texture_region_size = Vector2i(90, 90)
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
@@ -30,7 +30,7 @@ texture_region_size = Vector2i(30, 30)
 
 [resource]
 tile_layout = 5
-tile_size = Vector2i(30, 30)
+tile_size = Vector2i(90, 90)
 physics_layer_0/collision_layer = 1
 navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_rf23c")

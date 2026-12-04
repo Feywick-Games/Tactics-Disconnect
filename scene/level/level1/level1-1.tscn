@@ -27,6 +27,7 @@ metadata/_edit_vertical_guides_ = [600.0, 710.0]
 
 [node name="TrackingCamera" type="Camera2D" parent="." unique_id=738522487]
 process_priority = 1
+position = Vector2(1615, 525)
 editor_draw_limits = true
 script = ExtResource("2_y8b5h")
 metadata/_custom_type_script = "uid://8xawka3fldcr"
@@ -57,25 +58,25 @@ position = Vector2(10, 0)
 tile_set = ExtResource("3_borxu")
 
 [node name="Izzy" parent="." unique_id=907728875 instance=ExtResource("6_43j0x")]
-position = Vector2(1855, 435)
+position = Vector2(1855, 345)
 
 [node name="Chaz" parent="." unique_id=1270059331 instance=ExtResource("8_paurp")]
-position = Vector2(1885, 435)
+position = Vector2(1915, 345)
 
 [node name="AfterHoursWorker" parent="." unique_id=1334997669 instance=ExtResource("10_2vukj")]
-position = Vector2(1945, 585)
+position = Vector2(2035, 765)
 
 [node name="WeekendWarrior" parent="." unique_id=634276335 instance=ExtResource("10_2vukj")]
-position = Vector2(1975, 585)
+position = Vector2(2155, 765)
 
 [node name="SpawnPoint" type="Node2D" parent="." unique_id=1799894307]
-position = Vector2(625, 105)
+position = Vector2(1765, 165)
 script = ExtResource("4_c8jqg")
 spawn_data = Array[ExtResource("5_2givp")]([SubResource("Resource_hwcfh")])
 metadata/_custom_type_script = "uid://cfuxemb15nlab"
 
 [node name="SpawnPoint2" type="Node2D" parent="." unique_id=2109645037]
-position = Vector2(385, 255)
+position = Vector2(1075, 885)
 script = ExtResource("4_c8jqg")
 spawn_data = Array[ExtResource("5_2givp")]([SubResource("Resource_hwcfh")])
 metadata/_custom_type_script = "uid://cfuxemb15nlab"
@@ -84,7 +85,6 @@ metadata/_custom_type_script = "uid://cfuxemb15nlab"
 
 [node name="PeggyFhd" type="Sprite2D" parent="." unique_id=56463405]
 texture_filter = 2
-position = Vector2(1855, 705)
+position = Vector2(2035, 525)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("10_q2kky")
-hframes = 2
