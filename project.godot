@@ -37,15 +37,15 @@ runtime/balloon_path="uid://cyifjsqmi4e1"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=360
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"
 window/stretch/mode.editor="canvas_items"
 window/stretch/scale_mode.editor="fractional"
 window/stretch/aspect.editor="keep"
-window/size/mode.editor=0
+window/size/mode.editor=3
 
 [editor_plugins]
 
