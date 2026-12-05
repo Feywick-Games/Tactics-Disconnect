@@ -16,7 +16,7 @@ enum SkillErrorCode
 }
 
 const PLAYER_SPEED: float = 200
-const TILE_SIZE := Vector2i(90, 90)
+const TILE_SIZE := Vector2i(120, 120)
 
 const BATTLE_MAP_ATLAS_COORDS := Vector2.ZERO
 const RETICLE_MOVE_ALTAS_COORDS := Vector2i(0,1)

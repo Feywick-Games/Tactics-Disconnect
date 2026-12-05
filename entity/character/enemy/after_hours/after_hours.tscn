@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://byid5qtttkmo2" path="res://entity/character/enemy/_behavior/enemy.gd" id="1_42tr7"]
 [ext_resource type="PackedScene" uid="uid://hmskwfoop0hf" path="res://entity/character/enemy/after_hours/_packed_scene/turn_portrait_after_hours.tscn" id="2_d0if8"]
 [ext_resource type="Shader" uid="uid://5764ht7ewpal" path="res://entity/character/_material/character_sprite.gdshader" id="2_g8ufo"]
-[ext_resource type="Texture2D" uid="uid://dgew18uoinubo" path="res://entity/character/enemy/after_hours/_sprite/after_hours.png" id="3_g8ufo"]
 [ext_resource type="Script" uid="uid://de4pxhpt4mw5u" path="res://data/combat/skill.gd" id="4_mm3wl"]
 [ext_resource type="AudioStream" uid="uid://b30sxiykj4mbk" path="res://entity/character/_sfx/blunt_impact.ogg" id="5_mm3wl"]
 [ext_resource type="Script" uid="uid://csavsd3c4r7mi" path="res://entity/character/_behavior/basic_skill_state.gd" id="5_ojsj3"]
@@ -15,6 +14,7 @@
 [ext_resource type="Script" uid="uid://dbao6o0pxlhr4" path="res://data/combat/reaction.gd" id="10_w2mjb"]
 [ext_resource type="Resource" uid="uid://dhfa1k013dq5o" path="res://entity/character/_skill/cheap_shot.tres" id="11_3scgl"]
 [ext_resource type="PackedScene" uid="uid://f11b60dmq00t" path="res://entity/character/_packed_scene/health_bar.tscn" id="14_43t37"]
+[ext_resource type="Texture2D" uid="uid://dr5lysylvpviu" path="res://entity/character/ally/peggy/_sprite/peggy_move_idle.png" id="14_ojsj3"]
 [ext_resource type="PackedScene" uid="uid://blfnogxipkcoo" path="res://entity/character/_packed_scene/status_label_manager.tscn" id="15_f588c"]
 [ext_resource type="Script" uid="uid://ca55goan130ce" path="res://node/animation/directional_animator.gd" id="16_5d5me"]
 [ext_resource type="AnimationLibrary" uid="uid://ewg20gm6aiio" path="res://entity/character/_data/basic_animations.tres" id="17_ojsj3"]
@@ -42,7 +42,6 @@ shader_parameter/border_color = Color(0.968627, 0.968627, 0.960784, 1)
 y_sort_enabled = true
 script = ExtResource("1_42tr7")
 move_animation = "move"
-hit_animation = "hit"
 character_name = "After Hours"
 turn_portrait_scene = ExtResource("2_d0if8")
 skill_deck = Array[ExtResource("4_mm3wl")]([ExtResource("9_5ygt6")])
@@ -52,11 +51,10 @@ max_health = 16
 
 [node name="CharacterSprite" type="Sprite2D" parent="." unique_id=588471571]
 material = SubResource("ShaderMaterial_muyru")
-position = Vector2(0, 4)
-texture = ExtResource("3_g8ufo")
+position = Vector2(1, -34)
+texture = ExtResource("14_ojsj3")
 offset = Vector2(0, -18)
-hframes = 12
-vframes = 15
+hframes = 3
 
 [node name="HealthBar" parent="." unique_id=920212856 instance=ExtResource("14_43t37")]
 

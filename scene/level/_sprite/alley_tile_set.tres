@@ -7,7 +7,7 @@ tile_data = PackedInt32Array(0, 65536, 268435460, 65536, 65536, 268435461, 1, 65
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3da0d"]
 texture = ExtResource("1_xeo8j")
-texture_region_size = Vector2i(90, 90)
+texture_region_size = Vector2i(120, 120)
 1:0/0 = 0
 1:0/0/y_sort_origin = 45
 1:1/0 = 0
@@ -218,7 +218,7 @@ texture_region_size = Vector2i(90, 90)
 1:11/0/custom_data_1 = true
 
 [resource]
-tile_size = Vector2i(90, 90)
+tile_size = Vector2i(120, 120)
 custom_data_layer_0/name = "passable"
 custom_data_layer_0/type = 1
 custom_data_layer_1/name = "range_passable"

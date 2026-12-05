@@ -52,9 +52,9 @@ func _physics_process(delta: float) -> void:
 			var cam_pos: Vector2 = global_position.lerp(point, speed)
 			actual_cam_pos =  actual_cam_pos.lerp(cam_pos, 10 * delta).clamp(bounds.position, bounds.end)
 
-	var cam_subpixel_offset: = (actual_cam_pos.round() - actual_cam_pos)
-	GameState.game.viewport_container.material.set_shader_parameter("cam_offset", cam_subpixel_offset)
-	global_position = actual_cam_pos.round()
+	#var cam_subpixel_offset: = (actual_cam_pos.round() - actual_cam_pos)
+	#GameState.game.viewport_container.material.set_shader_parameter("cam_offset", cam_subpixel_offset)
+	global_position = actual_cam_pos
 
 
 func follow(node: Node2D) -> void:

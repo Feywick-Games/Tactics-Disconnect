@@ -42,8 +42,8 @@ func wait_for_movement() -> void:
 
 func physics_update(delta : float) -> State:
 	if not _tile_path.is_empty():
-		_tile_path = _character.process_movement(delta, _tile_path, "move", false, _current_speed_modifier)
+		_tile_path = _character.process_movement(delta, _tile_path, _character.move_animation, false, _current_speed_modifier)
 		if _tile_path.is_empty():
 			moved.emit()
-			_character.animator.play_directional("move_idle", _character.facing)
+			_character.animator.play_directional(_character.move_idle_animation, _character.facing)
 	return

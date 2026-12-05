@@ -43,7 +43,7 @@ func _on_hit() -> void:
 
 func exit() -> void:
 	super.exit()
-	_character.animator.play_directional("combat_idle", _character.facing)
+	_character.animator.play_directional(_character.combat_idle_animation, _character.facing)
 	if _character.health <= 0:
 		_character.die()
 

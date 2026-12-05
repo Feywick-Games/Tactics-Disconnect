@@ -4,7 +4,7 @@ extends Node2D
 signal skill_text_requested(skill_name: String)
 signal spoke
 
-const SNAP_DISTANCE : float = 1.0
+const SNAP_DISTANCE : float = 2
 const TIME_PER_MOVE := .03
 const HEALTH_BAR_PIXEL_WIDTH := 25
 
@@ -16,6 +16,10 @@ var init_state: GDScript = load("res://entity/character/_behavior/character_comb
 var move_animation: String = "move_idle"
 @export
 var hit_animation: String = "move_idle"
+@export
+var move_idle_animation: String = "move_idle"
+@export
+var combat_idle_animation: String = "move_idle"
 @export_category("UI")
 @export
 var character_name: String
@@ -286,7 +290,7 @@ func process_movement(delta: float, tile_path: Array[Vector2i], animation := "mo
 		if path_position.distance_to(global_position) > SNAP_DISTANCE:
 			var dir: Vector2 = (path_position - global_position).normalized()
 			sub_pixel_position += dir * Global.PLAYER_SPEED * delta * speed_modifier
-			global_position = sub_pixel_position.round()
+			global_position = sub_pixel_position
 			var anim_dir := Vector2(tile_path[0] - current_tile).normalized()
 			if not animation.is_empty():
 				if not skip_facing:
