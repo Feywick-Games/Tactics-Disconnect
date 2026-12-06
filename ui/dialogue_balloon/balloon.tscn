@@ -146,6 +146,7 @@ grow_vertical = 0
 
 [node name="PanelContainer" type="PanelContainer" parent="Balloon/MarginContainer" unique_id=2145270309]
 clip_children = 2
+custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_tfy80")
@@ -167,7 +168,6 @@ layout_mode = 2
 mouse_filter = 1
 theme_override_colors/default_color = Color(0.92941177, 0.972549, 1, 1)
 theme_override_fonts/normal_font = ExtResource("2_mlaf0")
-theme_override_font_sizes/normal_font_size = 16
 bbcode_enabled = true
 text = "Character"
 fit_content = true
@@ -177,9 +177,9 @@ scroll_active = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/line_separation = 8
 theme_override_fonts/normal_font = ExtResource("2_mlaf0")
-theme_override_font_sizes/normal_font_size = 12
-text = "Dialogue..."
+text = "Dialogue... "
 
 [node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=418507161]
 custom_minimum_size = Vector2(20, 10)

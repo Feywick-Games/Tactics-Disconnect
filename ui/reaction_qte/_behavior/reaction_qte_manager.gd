@@ -16,7 +16,8 @@ func _ready() -> void:
 
 func dispatch_qtes(screen_position: Vector2, spawn_signal: Signal, failure_signal: Signal, react_callables: Array[Callable]) -> void:
 	var qte : ReactionQte = _reaction_qte_scene.instantiate()
-	qte.global_position = screen_position
+	#TODO: this is due to canvas layer scaling can be reverted when ui is appropriately scaled 
+	qte.global_position = screen_position / 3.0
 	qte.setup(spawn_signal, failure_signal, react_callables)
 	qte.processed.connect(_remove_qte.bind(qte))
 	add_child(qte)

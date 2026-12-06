@@ -219,6 +219,7 @@ _data = {
 [node name="DialolgueSprite" type="Sprite2D" unique_id=2130912011]
 visible = false
 z_index = 1
+scale = Vector2(3, 3)
 texture = ExtResource("1_n8tst")
 offset = Vector2(-1, -36)
 hframes = 5

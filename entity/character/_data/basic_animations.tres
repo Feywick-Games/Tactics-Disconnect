@@ -1,6 +1,7 @@
 [gd_resource type="AnimationLibrary" format=3 uid="uid://ewg20gm6aiio"]
 
 [ext_resource type="Texture2D" uid="uid://dr5lysylvpviu" path="res://entity/character/ally/peggy/_sprite/peggy_move_idle.png" id="1_m5qo8"]
+[ext_resource type="Texture2D" uid="uid://dwbic2x7crrmp" path="res://entity/character/ally/peggy/_sprite/peggy_combat_idle.png" id="2_4u73x"]
 [ext_resource type="Texture2D" uid="uid://b3cl3x5yj4758" path="res://entity/character/ally/peggy/_sprite/peggy_move.png" id="2_e64u3"]
 
 [sub_resource type="Animation" id="Animation_tjtew"]
@@ -245,7 +246,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("1_m5qo8")]
+"values": [ExtResource("2_4u73x")]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -327,7 +328,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("1_m5qo8")]
+"values": [ExtResource("2_4u73x")]
 }
 
 [sub_resource type="Animation" id="Animation_hv0d0"]
@@ -385,7 +386,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("1_m5qo8")]
+"values": [ExtResource("2_4u73x")]
 }
 
 [sub_resource type="Animation" id="Animation_6us76"]
@@ -443,7 +444,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("1_m5qo8")]
+"values": [ExtResource("2_4u73x")]
 }
 
 [sub_resource type="Animation" id="Animation_q1gpg"]

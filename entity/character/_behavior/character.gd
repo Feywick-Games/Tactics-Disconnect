@@ -425,6 +425,7 @@ func play_dialogue(anim: String = "") -> void:
 			dialogue_sprite.flip_h = true
 			dialogue_sprite.position.x = abs(dialogue_sprite.position.x)
 		dialogue_animator.play("speak")
+		dialogue_animator.seek(0)
 		dialogue_animator.queue(anim)
 		dialogue_animator.animation_finished.connect(func(_x: String) -> void: dialogue_animator.animation_finished.connect(func(_z: String) -> void: spoke.emit()))
 	else:

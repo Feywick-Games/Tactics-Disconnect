@@ -32,8 +32,7 @@ gdscript/warnings/untyped_declaration=1
 
 [dialogue_manager]
 
-editor/advanced/custom_test_scene_path="uid://ugd552efvil0"
-runtime/balloon_path="uid://cyifjsqmi4e1"
+runtime/balloon_path="res://ui/dialogue_balloon//balloon.tscn"
 
 [display]
 

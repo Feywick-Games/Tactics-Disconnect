@@ -53,6 +53,8 @@ func start(from: Vector2i, to: Vector2i) -> void:
 	_timer_bar.step = .001
 	_timer_bar.max_value = MAX_TIME
 	_running = true
+	_tapped = false
+	get_viewport().set_input_as_handled()
 
 
 func _end() -> void:
@@ -74,9 +76,13 @@ func _process(delta: float) -> void:
 		
 		if _timer_bar.value >= _timer_bar.max_value:
 			_end()
-	if Input.is_action_just_pressed("accept") and _running:
+		
+		if _tapped:
+			_end()
+
+func _input(event: InputEvent) -> void:
+	if _running and event.is_action_pressed("accept") and not event.is_echo():
 		_tapped = true
-		_end()
 
 
 func _update_reticle(delta: float) -> void:
