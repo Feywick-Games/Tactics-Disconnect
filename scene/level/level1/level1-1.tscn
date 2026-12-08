@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://ds2bj4u4yhws6" path="res://scene/level/_sprite/alley_tile_set.tres" id="3_borxu"]
 [ext_resource type="Script" uid="uid://cfuxemb15nlab" path="res://node/spawn/spawn_point.gd" id="4_c8jqg"]
 [ext_resource type="Script" uid="uid://ujs5udtg6jxg" path="res://node/spawn/spawn_data.gd" id="5_2givp"]
+[ext_resource type="PackedScene" uid="uid://c3ow1ifjec62m" path="res://entity/character/ally/izzy/izzy.tscn" id="8_8lb0g"]
 [ext_resource type="PackedScene" uid="uid://bvmot03d4vcap" path="res://entity/character/ally/peggy/peggy.tscn" id="8_hwcfh"]
 [ext_resource type="PackedScene" uid="uid://bxmucc7oqfyuj" path="res://entity/character/enemy/after_hours/after_hours.tscn" id="10_2vukj"]
 
@@ -65,7 +66,7 @@ metadata/_custom_type_script = "uid://cfuxemb15nlab"
 
 [node name="Node" type="Node" parent="." unique_id=1339333240]
 
-[node name="Izzy" parent="." unique_id=264392964 instance=ExtResource("8_hwcfh")]
+[node name="Izzy" parent="." unique_id=907728875 instance=ExtResource("8_8lb0g")]
 position = Vector2(2460, 420)
 
 [node name="Chaz" parent="." unique_id=1176175210 instance=ExtResource("8_hwcfh")]

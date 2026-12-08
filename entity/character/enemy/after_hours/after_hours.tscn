@@ -42,6 +42,7 @@ shader_parameter/border_color = Color(0.968627, 0.968627, 0.960784, 1)
 y_sort_enabled = true
 script = ExtResource("1_42tr7")
 move_animation = "move"
+combat_idle_animation = "idle"
 character_name = "After Hours"
 turn_portrait_scene = ExtResource("2_d0if8")
 skill_deck = Array[ExtResource("4_mm3wl")]([ExtResource("9_5ygt6")])
@@ -57,6 +58,11 @@ offset = Vector2(0, -18)
 hframes = 3
 
 [node name="HealthBar" parent="." unique_id=920212856 instance=ExtResource("14_43t37")]
+offset_left = -25.0
+offset_top = -150.0
+offset_right = -5.0
+offset_bottom = -148.0
+scale = Vector2(3, 3)
 
 [node name="StatusLabelManager" parent="." unique_id=145769700 instance=ExtResource("15_f588c")]
 

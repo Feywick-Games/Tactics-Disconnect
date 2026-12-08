@@ -31,7 +31,7 @@ func physics_update(delta : float) -> State:
 			_moving = false
 			_character.play_dialogue("knock_out")
 			_target.facing = _character.facing
-			_target.animator.play_directional("idle", _character.facing)
+			_target.animator.play_directional(_character.combat_idle_animation, _character.facing)
 	return
 
 

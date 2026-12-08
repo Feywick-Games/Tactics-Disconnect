@@ -12,7 +12,7 @@ func _init(turn_data: TurnData) -> void:
 func enter() -> void:
 	_character = state_machine.state_owner as Character
 	# TODO: Replace with combat idle
-	_character.animator.play_directional("idle", _character.facing)
+	_character.animator.play_directional(_character.combat_idle_animation, _character.facing)
 	_character.show_health_bar(false)
 	_character.clear_expired_statuses()
 

@@ -14,7 +14,7 @@ func update(_delta: float) -> State:
 
 func _react() -> void:
 	super._react()
-	_character.animator.play_directional("idle", _character.facing)
+	_character.animator.play_directional(_character.combat_idle_animation, _character.facing)
 	_character.request_skill_text(_reaction.name)
 	_character.play_dialogue("cheer")
 

@@ -69,8 +69,9 @@ func update(delta: float) -> State:
 		_input_buffered = Callable()
 			
 		return current_state
+	
 	elif not _moving and not acted:
-		_ally.animator.play_directional("move_idle", _ally.facing)
+		_ally.animator.play_directional(_ally.move_idle_animation, _ally.facing)
 		
 	
 	return current_state
@@ -95,9 +96,9 @@ func _on_movement_input(input_vec: Vector2i) -> State:
 					face_vec = Vector2i(VectorF.snap_direction(face_vec.normalized()))
 					_ally.facing = face_vec
 					if acted:
-						_ally.animator.play_directional("idle", _ally.facing)
+						_ally.animator.play_directional(_ally.combat_idle_animation, _ally.facing)
 					elif waited:
-						_ally.animator.play_directional("move_idle", _ally.facing)
+						_ally.animator.play_directional(_ally.move_idle_animation, _ally.facing)
 			if _highlighted_tile != hover_tile:
 				if acted:
 					_highlight_targets(hover_tile)
@@ -142,8 +143,8 @@ func _on_guard_pressed() -> State:
 	_highlighted_tile = _ally.current_tile + _ally.facing
 	GameState.current_level.reticle.select_tile(_highlighted_tile)
 	
-	if _ally.animator.current_animation != "move_idle":
-		_ally.animator.play_directional("move_idle", _ally.facing)
+	if _ally.animator.current_animation != _ally.move_idle_animation:
+		_ally.animator.play_directional(_ally.move_idle_animation, _ally.facing)
 	
 	return
 
@@ -156,8 +157,8 @@ func _on_cancel_pressed() -> State:
 		_turn_data.active_skill_state = null
 		_movement_range = _starting_movement_range
 		force_redraw = true
-		if _ally.animator.current_animation != "move_idle":
-			_ally.animator.play_directional("move_idle", _ally.facing)
+		if _ally.animator.current_animation != _ally.move_idle_animation:
+			_ally.animator.play_directional(_ally.move_idle_animation, _ally.facing)
 	elif waited:
 		waited = false
 		_movement_range = _starting_movement_range
@@ -179,7 +180,7 @@ func _on_accept_pressed() -> State:
 		return next_state 
 	else:
 		acted = true
-		_character.animator.play_directional("idle", _character.facing)
+		_character.animator.play_directional(_ally.combat_idle_animation, _character.facing)
 		force_redraw = true
 		_movement_range = RangeStruct.new()
 		_highlighted_tile = _ally.current_tile + _ally.facing
@@ -199,5 +200,5 @@ func physics_update(delta: float) -> State:
 
 func exit() -> void:
 	if waited:
-		_character.animator.play_directional("idle", _character.facing)
+		_character.animator.play_directional(_ally.combat_idle_animation, _character.facing)
 	super.exit()

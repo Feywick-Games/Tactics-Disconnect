@@ -31,5 +31,5 @@ func physics_update(delta : float) -> State:
 			_tile_path =  _character.process_movement(delta, _tile_path, _character.move_animation)
 			if _tile_path.is_empty():
 				_moving = false
-				_character.animator.play_directional("move_idle", _character.facing)
+				_character.animator.play_directional(_character.move_idle_animation, _character.facing)
 	return super.physics_update(delta)

@@ -80,7 +80,7 @@ func _ready() -> void:
 
 
 func start_encounter() -> void:
-	animator.play_directional("idle", facing)
+	animator.play_directional(combat_idle_animation, facing)
 	animator.advance(0)
 	health = max_health
 	health_bar.max_value = max_health

@@ -57,6 +57,7 @@ func start(aoe_size: int) -> void:
 	_timer_bar.max_value = MAX_TIME
 	_timer_bar.value = 0
 	_timer_bar.step = .001
+	get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
@@ -67,33 +68,34 @@ func _process(delta: float) -> void:
 			_end()
 			return
 		
-		_check_button_input()
 
 
-func _check_button_input() -> void:
-	var action: String
-	if Input.is_action_just_pressed("accept"):
-		action = "accept"
-	elif Input.is_action_just_pressed("cancel"):
-		action = "cancel"
-	elif Input.is_action_just_pressed("move_left"):
-		action = "move_left"
-	elif Input.is_action_just_pressed("move_right"):
-		action = "move_right"
-	elif Input.is_action_just_pressed("move_up"):
-		action = "move_up"
-	elif Input.is_action_just_pressed("move_down"):
-		action = "move_down"
+
+func _input(event: InputEvent) -> void:
+	if _running:
+		var action: String
 		
-	if action == _current_button.current_action:
-		_current_button.present(action, true, true)
-		_current_button.animator.queue("explode_highlighted_pressed")
-		if not _buttons.is_empty():
-			_get_next_button()
-		else:
-			_end()
-		
-
+		if not event.is_echo():
+			if event.is_action_pressed("accept"):
+				action = "accept"
+			elif event.is_action_pressed("cancel"):
+				action = "cancel"
+			elif event.is_action_pressed("move_left"):
+				action = "move_left"
+			elif event.is_action_pressed("move_right"):
+				action = "move_right"
+			elif event.is_action_pressed("move_up"):
+				action = "move_up"
+			elif event.is_action_pressed("move_down"):
+				action = "move_down"
+			
+			if action == _current_button.current_action:
+				_current_button.present(action, true, true)
+				_current_button.animator.queue("explode_highlighted_pressed")
+				if not _buttons.is_empty():
+					_get_next_button()
+				else:
+					_end()
 
 
 func _get_next_button() -> void:

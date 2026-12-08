@@ -14,7 +14,7 @@ skill: Skill, direction: Vector2, impact_signal: Signal) -> void:
 
 func enter() -> void:
 	_character = state_machine.state_owner as Character
-	_character.animator.play_directional("idle", _direction * -1)
+	_character.animator.play_directional(_character.combat_idle_animation, _direction * -1)
 	_character.facing = _direction * -1
 
 
@@ -25,7 +25,6 @@ func update(delta: float) -> State:
 		elif not _has_collided:
 			_has_collided = true
 			GameState.current_level.grid.update_unit_registry(_character.current_tile, _character)
-			collided.emit()
 	
 	var parent_state: State = super.update(delta)
 	if parent_state:
@@ -33,3 +32,7 @@ func update(delta: float) -> State:
 			return parent_state
 
 	return
+
+
+func exit() -> void:
+	collided.emit()

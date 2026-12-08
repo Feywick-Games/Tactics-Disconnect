@@ -15,7 +15,6 @@
 [ext_resource type="AudioStream" uid="uid://b30sxiykj4mbk" path="res://entity/character/_sfx/blunt_impact.ogg" id="8_3dhce"]
 [ext_resource type="Shader" uid="uid://5764ht7ewpal" path="res://entity/character/_material/character_sprite.gdshader" id="8_07m0v"]
 [ext_resource type="Texture2D" uid="uid://coa7cv3cuilvn" path="res://ui/skill_select/_sprite/skill_select_throw.png" id="9_5r8g6"]
-[ext_resource type="Texture2D" uid="uid://u465lrggcsnd" path="res://entity/character/ally/izzy/_sprite/izzy_unit_sprite.png" id="11_apuu4"]
 [ext_resource type="Script" uid="uid://1npnrcot15ef" path="res://entity/character/_behavior/shove_skill_state.gd" id="11_ldv45"]
 [ext_resource type="PackedScene" uid="uid://b5cbmx24r5gkk" path="res://entity/visual_effect/_packed_scene/strike_visual_effect.tscn" id="11_xmewg"]
 [ext_resource type="AudioStream" uid="uid://s7loby1qwyxr" path="res://entity/character/_sfx/wind_up.mp3" id="12_fladx"]
@@ -25,12 +24,13 @@
 [ext_resource type="Resource" uid="uid://cwkld7s34m6sk" path="res://entity/character/_skill/collision_reaction.tres" id="14_pwuw8"]
 [ext_resource type="Resource" uid="uid://c0hqpa4cff4gb" path="res://entity/character/_skill/cheer_reaction.tres" id="15_fladx"]
 [ext_resource type="PackedScene" uid="uid://f11b60dmq00t" path="res://entity/character/_packed_scene/health_bar.tscn" id="18_cf37p"]
-[ext_resource type="AnimationLibrary" uid="uid://ewg20gm6aiio" path="res://entity/character/_data/basic_animations.tres" id="20_beaqm"]
 [ext_resource type="Resource" uid="uid://dq4uu64uoxw8c" path="res://entity/character/_skill/get_behind_me.tres" id="20_xmewg"]
 [ext_resource type="PackedScene" uid="uid://blfnogxipkcoo" path="res://entity/character/_packed_scene/status_label_manager.tscn" id="23_5r8g6"]
 [ext_resource type="Script" uid="uid://ca55goan130ce" path="res://node/animation/directional_animator.gd" id="24_3ab3v"]
+[ext_resource type="Texture2D" uid="uid://c4bc4tj7uvvtm" path="res://entity/character/ally/izzy/_sprite/izzy_move_idle.png" id="25_3dhce"]
 [ext_resource type="Script" uid="uid://dovv3nwp2xqt" path="res://node/sfx_player/sfx_player.gd" id="25_uhu1q"]
 [ext_resource type="PackedScene" uid="uid://438qt7ha3hj6" path="res://entity/character/_packed_scene/dialolgue_sprite.tscn" id="26_ldv45"]
+[ext_resource type="AnimationLibrary" uid="uid://chst1wovfvafe" path="res://entity/character/ally/izzy/_sprite/izzy_anim.tres" id="28_ijp4a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_beaqm"]
 atlas = ExtResource("3_xebcl")
@@ -103,8 +103,7 @@ script = ExtResource("1_5r8g6")
 small_portrait = ExtResource("2_beaqm")
 large_portrait = SubResource("AtlasTexture_beaqm")
 skill_select_description = "A hot head who likes to knock people around the map. Push specialist."
-move_animation = "move"
-hit_animation = "hit"
+combat_idle_animation = "idle"
 character_name = "Izzy"
 turn_portrait_scene = ExtResource("2_y0p6f")
 skill_deck = Array[ExtResource("2_d2041")]([ExtResource("3_apuu4"), SubResource("Resource_pwuw8"), SubResource("Resource_pwuw8"), SubResource("Resource_xmewg"), ExtResource("3_apuu4"), ExtResource("3_apuu4"), SubResource("Resource_pwuw8"), SubResource("Resource_xmewg"), SubResource("Resource_xmewg"), ExtResource("6_m8t01")])
@@ -114,13 +113,17 @@ max_health = 40
 
 [node name="CharacterSprite" type="Sprite2D" parent="." unique_id=129952542]
 material = SubResource("ShaderMaterial_hcp3d")
-position = Vector2(0, 1)
-texture = ExtResource("11_apuu4")
+position = Vector2(0, -36)
+texture = ExtResource("25_3dhce")
 offset = Vector2(0, -17)
-hframes = 12
-vframes = 15
+hframes = 3
 
 [node name="HealthBar" parent="." unique_id=920212856 instance=ExtResource("18_cf37p")]
+offset_left = -25.0
+offset_top = -150.0
+offset_right = -5.0
+offset_bottom = -148.0
+scale = Vector2(3, 3)
 
 [node name="StatusLabelManager" parent="." unique_id=145769700 instance=ExtResource("23_5r8g6")]
 
@@ -130,7 +133,7 @@ avoidance_enabled = true
 radius = 20.0
 
 [node name="ActionAnimator" type="AnimationPlayer" parent="." unique_id=2058618678]
-libraries/ = ExtResource("20_beaqm")
+libraries/ = ExtResource("28_ijp4a")
 script = ExtResource("24_3ab3v")
 
 [node name="SfxPlayer" type="AudioStreamPlayer2D" parent="." unique_id=846521504]

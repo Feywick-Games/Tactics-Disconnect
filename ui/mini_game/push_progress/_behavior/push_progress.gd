@@ -25,12 +25,11 @@ func start(distance: int) -> void:
 	_push_progress_bar.value = 0
 	_push_progress_bar.max_value = distance * PUSH_PROGRESS_SCALE
 	_time_progressing = 0
+	get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
 	if _running:
-		if Input.is_action_just_pressed("accept"):
-			_push_progress_bar.value += 1
 			
 		_time_progressing += delta
 		
@@ -39,6 +38,12 @@ func _process(delta: float) -> void:
 			_end()
 			
 		_push_timer_bar.value = _time_progressing
+
+
+func _input(event: InputEvent) -> void:
+	if _running:
+		if event.is_action_pressed("accept") and not event.is_echo():
+			_push_progress_bar.value += 1
 
 
 func _end() -> void:

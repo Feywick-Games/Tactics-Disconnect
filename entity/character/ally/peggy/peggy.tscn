@@ -76,6 +76,11 @@ offset = Vector2(0, -17)
 hframes = 3
 
 [node name="HealthBar" parent="." unique_id=920212856 instance=ExtResource("18_eqa8o")]
+offset_left = -25.0
+offset_top = -150.0
+offset_right = -5.0
+offset_bottom = -148.0
+scale = Vector2(3, 3)
 
 [node name="StatusLabelManager" parent="." unique_id=145769700 instance=ExtResource("19_8fyth")]
 
